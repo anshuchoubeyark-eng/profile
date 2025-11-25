@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArkDev — Apps crafted for speed and simplicity</title>
+  <meta name="description" content="ArkDev builds lightweight Android apps that are private, fast, and useful. Explore Story & Video Downloader, Text to Handwriting Notes, and Stories Saver.">
+  <link rel="icon" href="/favicon.svg">
+  <meta name="theme-color" content="#0b0f19">
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --panel:#0f1424;
+      --soft:#141b31;
+      --text:#e6e8ee;
+      --muted:#a6aec9;
+      --brand:#6ee7b7; /* mint */
+      --accent:#60a5fa; /* blue */
+      --warning:#fbbf24;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, #1b2340 0%, rgba(27,35,64,0) 70%) , var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    .brand-badge{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--brand));box-shadow:var(--shadow)}
+    .brand-badge svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+    nav a{opacity:.9;margin-left:18px;border:1px solid rgba(255,255,255,.08);padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.03)}
+    nav a:hover{background:rgba(255,255,255,.06)}
+    .hero{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;margin-top:26px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(96,165,250,.12), rgba(110,231,183,.08) 60%, rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      padding:28px;border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .title{font-size:44px;line-height:1.15;margin:0 0 10px;font-weight:900;letter-spacing:.2px}
+    .subtitle{color:var(--muted);font-size:18px;margin:0 0 16px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+      font-weight:700;
+    }
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--brand));color:#08111c}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .card{
+      background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18);background:var(--soft)}
+    .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted);margin-bottom:10px;background:rgba(255,255,255,.03)}
+    .card h3{margin:6px 0 6px}
+    .card p{margin:0;color:var(--muted)}
+    .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:12px;color:var(--muted)}
+    .section{margin-top:46px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:var(--radius)}
+    footer{margin-top:44px;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .store{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:black;color:white;font-weight:700}
+    .store svg{width:18px;height:18px}
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr} .grid,.features{grid-template-columns:1fr} .title{font-size:36px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l8 5v10l-8 5-8-5V7l8-5z" stroke="white" stroke-width="2"/>
+            <path d="M12 7v10" stroke="white" stroke-width="2" opacity=".7"/>
+          </svg>
+        </div>
+        <span>ArkDev</span>
+      </div>
+      <nav>
+        <a href="#apps">Apps</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1 class="title">Apps crafted for speed and simplicity.</h1>
+        <p class="subtitle">ArkDev builds lightweight Android tools that respect your time and privacy. No bloat. Just smooth, useful experiences.</p>
+        <div class="cta">
+          <a class="btn primary" href="#apps" aria-label="Explore ArkDev apps">Explore apps →</a>
+          <a class="btn" href="mailto:hello.arkdev.apps@gmail.com" aria-label="Contact ArkDev">Contact us</a>
+        </div>
+        <div class="mono" style="margin-top:12px;">Kolkata, India • Est. 2025</div>
+      </div>
+      <div class="hero-card" role="img" aria-label="Abstract app preview">
+        <svg viewBox="0 0 400 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#6ee7b7"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="260" rx="18" fill="url(#g1)" opacity=".12" stroke="white" stroke-opacity=".08"/>
+          <g transform="translate(24,24)">
+            <rect width="352" height="212" rx="14" fill="white" opacity=".08"/>
+            <rect x="18" y="18" width="220" height="20" rx="6" fill="white" opacity=".35"/>
+            <rect x="18" y="52" width="280" height="12" rx="6" fill="white" opacity=".25"/>
+            <rect x="18" y="72" width="300" height="12" rx="6" fill="white" opacity=".2"/>
+            <rect x="18" y="92" width="240" height="12" rx="6" fill="white" opacity=".2"/>
+            <rect x="18" y="128" width="150" height="14" rx="7" fill="white" opacity=".35"/>
+            <rect x="176" y="128" width="90" height="14" rx="7" fill="white" opacity=".2"/>
+            <rect x="280" y="128" width="50" height="14" rx="7" fill="white" opacity=".2"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="pill">Our apps</div>
+      <h2 style="margin:6px 0 2px">Fast, focused, and reliable</h2>
+      <p class="subtitle">Direct links to Google Play. No ads or trackers on this site.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="pill">Utilities</div>
+          <h3>Story &amp; Video Downloader</h3>
+          <p>Download Instagram stories and reels to view offline. Clean UI, quick saves.</p>
+          <div class="actions">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.arkdev.storysaverinstagram" target="_blank" rel="noopener"> 
+              <svg viewBox="0 0 24 24"><path d="M3 5.5v13l11-6.5L3 5.5zM14.5 6.2l-1 .6 2.8 2.8 1.7-1a2 2 0 0 0 0-3.4l-1.7-1-1.8 1zM13.5 17.2l1 .6 2.7-1.6a2 2 0 0 0 0-3.4l-1.7-1-2.9 1.7v3.7z" fill="currentColor"/></svg>
+              Get on Play
+            </a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pill">Productivity</div>
+          <h3>Text to Handwriting Notes</h3>
+          <p>Turn typed text into realistic handwritten pages. Export as PDF for sharing.</p>
+          <div class="actions">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.arkdev.writeassign" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M3 5.5v13l11-6.5L3 5.5zM14.5 6.2l-1 .6 2.8 2.8 1.7-1a2 2 0 0 0 0-3.4l-1.7-1-1.8 1zM13.5 17.2l1 .6 2.7-1.6a2 2 0 0 0 0-3.4l-1.7-1-2.9 1.7v3.7z" fill="currentColor"/></svg>
+              Get on Play
+            </a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pill">Social</div>
+          <h3>Stories Saver — Video Download</h3>
+          <p>Save Facebook stories and videos securely, with one-tap downloads.</p>
+          <div class="actions">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.arkdev.fbstorysaver" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M3 5.5v13l11-6.5L3 5.5zM14.5 6.2l-1 .6 2.8 2.8 1.7-1a2 2 0 0 0 0-3.4l-1.7-1-1.8 1zM13.5 17.2l1 .6 2.7-1.6a2 2 0 0 0 0-3.4l-1.7-1-2.9 1.7v3.7z" fill="currentColor"/></svg>
+              Get on Play
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="pill">About</div>
+      <h2 style="margin:6px 0 2px">Small team. Big polish.</h2>
+      <p class="subtitle">We build focused tools that start fast and stay fast. Minimal permissions, clear UI, and responsive support.</p>
+
+      <div class="features">
+        <div class="feature">
+          <h4>Privacy-first</h4>
+          <p>No analytics or trackers on this site. Apps request only essential permissions.</p>
+        </div>
+        <div class="feature">
+          <h4>Lightweight</h4>
+          <p>Optimized APK sizes and smooth performance, even on older devices.</p>
+        </div>
+        <div class="feature">
+          <h4>Support</h4>
+          <p>Bug to report or feature to request? We usually respond within 48 hours.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="pill">Contact</div>
+      <h2 style="margin:6px 0 2px">Say hello</h2>
+      <p class="subtitle">Email us and we’ll get back soon.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:hello.arkdev.apps@gmail.com">hello.arkdev.apps@gmail.com</a>
+        <span class="mono">© <span id="y"></span> ArkDev</span>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y2"></span> ArkDev • Built with love in India</div>
+      <div class="mono">This is a static site, perfect for Vercel.</div>
+    </footer>
+  </div>
+
+  <script>
+    const y = new Date().getFullYear();
+    document.getElementById('y').textContent = y;
+    document.getElementById('y2').textContent = y;
+  </script>
+</body>
+</html>
